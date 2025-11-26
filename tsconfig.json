@@ -7,7 +7,8 @@
     "strict": true,                  // включает строгую типизацию
     "esModuleInterop": true,         // позволяет импортировать commonjs модули как ES
     "forceConsistentCasingInFileNames": true, // проверка регистра в путях
-    "skipLibCheck": true             // ускоряет компиляцию, не проверяя типы в node_modules
+    "skipLibCheck": true,             // ускоряет компиляцию, не проверяя типы в node_modules
+    "types": ["node"]
   },
   "include": ["./**/*.ts"],          // какие файлы компилировать
   "exclude": ["node_modules", "dist"] // какие папки игнорировать

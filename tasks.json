@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "title": "Выучить TypeScript",
+    "completed": false
+  },
+  {
+    "id": 2,
+    "title": "Сделать мини‑проект",
+    "completed": true
+  },
+  {
+    "id": 3,
+    "title": "Выучить TypeScript",
+    "completed": false
+  },
+  {
+    "id": 4,
+    "title": "Сделать мини‑проект",
+    "completed": false
+  },
+  {
+    "id": 5,
+    "title": "Выучить TypeScript",
+    "completed": false
+  },
+  {
+    "id": 6,
+    "title": "Сделать мини‑проект",
+    "completed": false
+  }
+]

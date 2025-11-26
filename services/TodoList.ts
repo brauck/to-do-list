@@ -1,3 +1,4 @@
+import * as fs from "fs";
 import { Task } from "../models/Task";
 
 export class TodoList {
@@ -29,7 +30,7 @@ export class TodoList {
   }
 
   listCompletedTasks(): Task[] {
-  return this.tasks.filter(t => t.completed);
+    return this.tasks.filter(t => t.completed);
   }
 
   listActiveTasks(): Task[] {
@@ -37,16 +38,29 @@ export class TodoList {
   }
 
   findTasks(keyword: string): Task[] {
-  return this.tasks.filter(t => 
-    t.title.toLowerCase().includes(keyword.toLowerCase())
-  );
+    return this.tasks.filter(t => 
+      t.title.toLowerCase().includes(keyword.toLowerCase())
+    );
   }
 
   updateTask(id: number, newTitle: string): void {
   const task = this.tasks.find(t => t.id === id);
-  if (task) {
-    task.title = newTitle;
-  }
+    if (task) {
+      task.title = newTitle;
+    }
   }
 
+  saveToFile(filename: string): void {
+    const data = JSON.stringify(this.tasks, null, 2); // красиво форматируем JSON
+    fs.writeFileSync(filename, data, "utf-8");
+  }
+
+  loadFromFile(filename: string): void {
+    if (fs.existsSync(filename)) {
+      const data = fs.readFileSync(filename, "utf-8");
+      this.tasks = JSON.parse(data);
+      // восстанавливаем nextId, чтобы новые задачи имели уникальные id
+      this.nextId = this.tasks.length > 0 ? Math.max(...this.tasks.map(t => t.id)) + 1 : 1;
+    }
+  }
 }
