@@ -16,3 +16,6 @@ Thumbs.db
 
 # Кэш TypeScript
 *.tsbuildinfo
+
+# Окружение
+.env
