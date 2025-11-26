@@ -6,10 +6,13 @@ todo.addTask("Выучить TypeScript");
 todo.addTask("Сделать мини‑проект");
 todo.addTask("Подготовить диплом");
 
-console.log(todo.listTasks());
-
 todo.completeTask(2);
-console.log(todo.listTasks());
 
-todo.removeTask(1);
-console.log(todo.listTasks());
+console.log("Все задачи:", todo.listTasks());
+console.log("Активные:", todo.listActiveTasks());
+console.log("Завершённые:", todo.listCompletedTasks());
+
+console.log("Поиск по слову 'проект':", todo.findTasks("проект"));
+
+todo.updateTask(3, "Подготовить диплом и презентацию");
+console.log("После обновления:", todo.listTasks());

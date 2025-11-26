@@ -27,4 +27,26 @@ export class TodoList {
   listTasks(): Task[] {
     return [...this.tasks]; // возвращаем копию
   }
+
+  listCompletedTasks(): Task[] {
+  return this.tasks.filter(t => t.completed);
+  }
+
+  listActiveTasks(): Task[] {
+    return this.tasks.filter(t => !t.completed);
+  }
+
+  findTasks(keyword: string): Task[] {
+  return this.tasks.filter(t => 
+    t.title.toLowerCase().includes(keyword.toLowerCase())
+  );
+  }
+
+  updateTask(id: number, newTitle: string): void {
+  const task = this.tasks.find(t => t.id === id);
+  if (task) {
+    task.title = newTitle;
+  }
+  }
+
 }
